@@ -220,6 +220,10 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && isOpen()) close();
     });
+    // a mouse's own back button (button 3), handled here too so it never skips past the side page
+    document.addEventListener('mouseup', function (e) {
+      if (e.button === 3 && isOpen()) { e.preventDefault(); close(); }
+    });
     // the header menu stays visible on the side pages: its links take you back to the main page
     document.querySelectorAll('header .navlink').forEach(function (el) {
       el.addEventListener('click', function () {
