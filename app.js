@@ -320,4 +320,75 @@
 
     render();
   })();
+
+  /* ---------------------------------------------------------------
+   * 5. Books poll: one vote per visitor (IP + device), counted by /api/poll
+   * ------------------------------------------------------------- */
+  (function booksPoll() {
+    var card = document.getElementById('bkpoll');
+    if (!card) return;
+    var note = document.getElementById('bkpollNote');
+    var opts = card.querySelectorAll('[data-vote]');
+    var device = '', mine = null, busy = false, loaded = false;
+    try {
+      device = localStorage.getItem('jk-device') || '';
+      if (!device) {
+        device = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2, 12));
+        localStorage.setItem('jk-device', device);
+      }
+      mine = localStorage.getItem('jk-poll-vote');
+    } catch (e) {}
+
+    function show(counts) {
+      var p = counts ? counts.physical : (mine === 'physical' ? 1 : 0);
+      var e = counts ? counts.ebook : (mine === 'ebook' ? 1 : 0);
+      var total = p + e;
+      var pctP = total ? Math.round(p * 100 / total) : 0;
+      var pct = { physical: pctP, ebook: total ? 100 - pctP : 0 };
+      card.classList.toggle('voted', !!mine);
+      opts.forEach(function (b) {
+        var c = b.getAttribute('data-vote');
+        b.classList.toggle('mine', mine === c);
+        b.setAttribute('aria-pressed', mine === c ? 'true' : 'false');
+        b.querySelector('.bkpoll-fill').style.width = mine ? pct[c] + '%' : '0';
+        b.querySelector('.bkpoll-pct').textContent = pct[c] + '%';
+      });
+      note.textContent = !mine ? 'Tap a sticker to vote' : (counts ? total + (total === 1 ? ' vote' : ' votes') : 'Thanks for voting');
+    }
+
+    function load() {
+      if (loaded) return; loaded = true;
+      fetch('/api/poll?device=' + encodeURIComponent(device), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d) return;
+          if (d.mine) { mine = d.mine; try { localStorage.setItem('jk-poll-vote', mine); } catch (e) {} }
+          show(mine ? d : null);
+        })
+        .catch(function () {});
+    }
+
+    opts.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (mine || busy) return;
+        busy = true;
+        mine = b.getAttribute('data-vote');
+        show(null);
+        fetch('/api/poll', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ choice: mine, device: device }) })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (d && d.mine) mine = d.mine; // an earlier vote from this visitor wins
+            try { localStorage.setItem('jk-poll-vote', mine); } catch (e) {}
+            show(d);
+          })
+          .catch(function () {})
+          .then(function () { busy = false; });
+      });
+    });
+
+    show(null);
+    // fetch the counts the first time the books page opens
+    document.querySelectorAll('[data-open="books"]').forEach(function (el) { el.addEventListener('click', load); });
+    if (history.state && history.state.panel === 'books') load();
+  })();
 })();

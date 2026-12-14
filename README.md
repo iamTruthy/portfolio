@@ -73,3 +73,9 @@ you push to `main`. To use your own domain, add it under the project's
   falls back to a system monospace if the request is blocked.
 - No `package.json` and no build — Vercel serves the files directly, so there's nothing
   to install.
+
+## Books poll
+
+The books page has a "Physical books or ebooks?" poll. Votes are counted by `api/poll.js`, a Vercel function. It stores totals in Upstash Redis, added free from the Vercel Marketplace. Each visitor gets one vote, checked by IP address (stored only as a salted hash) and by a device id kept in the browser.
+
+Setup in Vercel: Project → Storage → Create Database → Upstash for Redis (free plan) → connect it to this project, then redeploy. Optional: add a `POLL_SALT` environment variable with any random text.
