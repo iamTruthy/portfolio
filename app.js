@@ -200,6 +200,12 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') close();
     });
+    // the header menu stays visible on the side pages: its links take you back to the main page
+    document.querySelectorAll('header .navlink').forEach(function (el) {
+      el.addEventListener('click', function () {
+        if (shell.classList.contains('stage-open')) close();
+      });
+    });
   })();
 
   /* ---------------------------------------------------------------
