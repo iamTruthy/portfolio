@@ -174,7 +174,7 @@
         card.style.zIndex = String(50 - depth);
         card.style.setProperty('--dim', Math.min(0.72, depth * 0.16).toFixed(2));
       });
-      titleEl.textContent = books[front].t;
+      if (titleEl) titleEl.textContent = books[front].t;
       authorEl.textContent = books[front].a;
       if (descEl) descEl.textContent = books[front].d;
     }
