@@ -22,9 +22,18 @@ a.link:hover{color:var(--ink);}
 /* "For fun" dropdown */
 .funwrap{position:relative;}
 .funtrigger{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink3);background:none;border:0;padding:0;cursor:pointer;transition:color .18s;line-height:1;}
-.funwrap:hover .funtrigger,.funwrap.open .funtrigger,.funtrigger:focus-visible{color:var(--accent);}
+.funtrigger:focus-visible{color:var(--accent);}
 .fundrop{position:absolute;right:0;top:100%;padding-top:14px;min-width:238px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:7;}
-.funwrap:hover .fundrop,.funwrap:focus-within .fundrop,.funwrap.open .fundrop{opacity:1;visibility:visible;transform:none;}
+/* mouse: opens on hover only; keyboard: opens while focused; touch screens: tap to open, tap again or outside to close */
+.funwrap:has(:focus-visible) .fundrop{opacity:1;visibility:visible;transform:none;}
+@media (hover:hover){
+  .funwrap:hover .funtrigger{color:var(--accent);}
+  .funwrap:hover .fundrop{opacity:1;visibility:visible;transform:none;}
+}
+@media (hover:none){
+  .funwrap.open .funtrigger{color:var(--accent);}
+  .funwrap.open .fundrop{opacity:1;visibility:visible;transform:none;}
+}
 .fundrop ul{list-style:none;margin:0;padding:7px;background:var(--bg);border:1px solid var(--line);border-radius:11px;box-shadow:0 12px 30px rgba(45,40,20,0.14);}
 .funitem{display:block;padding:9px 11px;border-radius:7px;font-size:14px;line-height:1.45;color:var(--ink2);transition:background .15s,color .15s;}
 .funitem:hover{background:var(--line);color:var(--ink);}
