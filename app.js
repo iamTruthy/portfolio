@@ -54,33 +54,77 @@
    * ------------------------------------------------------------- */
   (function scrollSpy() {
     var ids = ['about', 'work', 'experience', 'writing'];
-    var marks = Array.prototype.slice.call(document.querySelectorAll('[data-spy]'));
+    var spies = Array.prototype.slice.call(document.querySelectorAll('[data-spy]'));
+    // minimap marks in page order: each section's dash, then its two ticks
+    var minimap = document.querySelector('.minimap');
+    var marks = minimap ? Array.prototype.map.call(minimap.children, function (el) {
+      return el.querySelector('.mm-dash') || el;
+    }) : [];
 
     function setActive(id) {
       // top nav collapses "work" into "about"
       var topId = (id === 'work') ? 'about' : id;
-      marks.forEach(function (el) {
+      spies.forEach(function (el) {
         var spy = el.getAttribute('data-spy');
         var match = el.classList.contains('navlink') ? (spy === topId) : (spy === id);
         el.classList.toggle('active', match);
       });
     }
 
+    // where each mark sits on the page: a section's top, then 1/3 and 2/3 of the way to the next one
+    function markPositions() {
+      var tops = ids.map(function (id) {
+        var el = document.getElementById(id);
+        return el ? el.getBoundingClientRect().top + window.scrollY : 0;
+      });
+      var pos = [];
+      for (var i = 0; i < tops.length; i++) {
+        pos.push(tops[i]);
+        if (i < tops.length - 1) {
+          var gap = tops[i + 1] - tops[i];
+          pos.push(tops[i] + gap / 3, tops[i] + gap * 2 / 3);
+        }
+      }
+      return { tops: tops, pos: pos };
+    }
+
     var current = '';
-    function onScroll() {
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var m = markPositions();
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var y = Math.min(window.scrollY, max);
+      var line = y + 110; // just under the sticky header
+      var atEnd = y >= max - 2;
+      // the scroll position at which each mark is reached (its spot meets the header), capped at the bottom of the page
+      var at = m.pos.map(function (v) { return Math.max(0, Math.min(max, v - 110)); });
+      var last = at.length - 1;
+
+      // continuous progress through the marks, e.g. 3.4 = 40% of the way from mark 3 to mark 4
+      var p = last;
+      for (var k = 0; k < last; k++) {
+        if (y < at[k + 1]) {
+          p = k + Math.max(0, (y - at[k]) / Math.max(1, at[k + 1] - at[k]));
+          break;
+        }
+      }
+      marks.forEach(function (el, k) {
+        el.style.setProperty('--fill', Math.max(0, Math.min(1, p - k + 1)).toFixed(3));
+      });
+
       var found = 'about';
-      for (var i = 0; i < ids.length; i++) {
-        var el = document.getElementById(ids[i]);
-        if (el && el.getBoundingClientRect().top <= 110) found = ids[i];
-      }
-      if ((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 2)) {
-        found = ids[ids.length - 1];
-      }
+      for (var i = 0; i < ids.length; i++) if (line >= m.tops[i]) found = ids[i];
+      if (atEnd) found = ids[ids.length - 1];
       if (found !== current) { current = found; setActive(found); }
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
     }
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('resize', onScroll);
+    update();
   })();
 
   /* ---------------------------------------------------------------
