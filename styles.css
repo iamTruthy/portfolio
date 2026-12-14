@@ -48,8 +48,11 @@ a.link:hover{color:var(--ink);}
 .mm-dash.active{width:36px;background:var(--accent);}
 .mm-tick{display:block;height:2px;border-radius:2px;width:calc(7px + 6px*var(--fill,0));background:color-mix(in srgb,var(--accent) calc(var(--fill,0)*100%),var(--ink3));opacity:calc(0.4 + 0.6*var(--fill,0));transition:width .12s linear,opacity .12s linear,background .12s linear;}
 /* the résumé panel gets its own map, shown above the panel only while the résumé is open */
-.res-map{display:none;}
-.stage-open.on-resume .res-map{display:flex;z-index:32;}
+.res-map{z-index:32;opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s;}
+.stage-open.on-resume .res-map{opacity:1;visibility:visible;transition:opacity .25s ease .45s,visibility 0s linear .45s;}
+/* swap maps cleanly: the main one hides at once when a page opens and comes back after it slides away */
+.minimap:not(.res-map){transition:opacity .25s ease .45s,visibility 0s linear .45s;}
+.stage-open .minimap:not(.res-map){opacity:0;visibility:hidden;transition:opacity .15s ease,visibility 0s linear .15s;}
 .detail{scroll-padding-top:32px;}
 @media (max-width:860px){.minimap{display:none;}}
 
