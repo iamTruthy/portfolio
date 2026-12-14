@@ -52,14 +52,49 @@
   /* ---------------------------------------------------------------
    * 2. Scroll-spy for the top nav and the left minimap
    * ------------------------------------------------------------- */
+  // Continuous progress through a minimap's marks, spread over the whole scroll range so every
+  // bit of scrolling moves it. pos = each mark's spot in the content, y = how far it is scrolled,
+  // max = how far it can scroll. Returns e.g. 3.4 = 40% of the way from mark 3 to mark 4.
+  function markProgress(pos, y, max) {
+    var last = pos.length - 1;
+    var span = Math.max(1, pos[last] - pos[0]);
+    var at = pos.map(function (v) { return max * (v - pos[0]) / span; });
+    for (var k = 0; k < last; k++) {
+      if (y < at[k + 1]) return k + Math.max(0, (y - at[k]) / Math.max(1, at[k + 1] - at[k]));
+    }
+    return last;
+  }
+  // a section's top, then 1/3 and 2/3 of the way to the next one
+  function withTicks(tops) {
+    var pos = [];
+    for (var i = 0; i < tops.length; i++) {
+      pos.push(tops[i]);
+      if (i < tops.length - 1) {
+        var gap = tops[i + 1] - tops[i];
+        pos.push(tops[i] + gap / 3, tops[i] + gap * 2 / 3);
+      }
+    }
+    return pos;
+  }
+  // a minimap's marks in order: each section's dash, then its ticks
+  function mapMarks(nav) {
+    return nav ? Array.prototype.map.call(nav.children, function (el) {
+      return el.querySelector('.mm-dash') || el;
+    }) : [];
+  }
+  function paint(marks, p) {
+    marks.forEach(function (el, k) {
+      el.style.setProperty('--fill', Math.max(0, Math.min(1, p - k + 1)).toFixed(3));
+    });
+  }
+
+  /* ---------------------------------------------------------------
+   * 2. Scroll-spy for the top nav and the left minimap
+   * ------------------------------------------------------------- */
   (function scrollSpy() {
     var ids = ['about', 'work', 'experience', 'writing'];
     var spies = Array.prototype.slice.call(document.querySelectorAll('[data-spy]'));
-    // minimap marks in page order: each section's dash, then its two ticks
-    var minimap = document.querySelector('.minimap');
-    var marks = minimap ? Array.prototype.map.call(minimap.children, function (el) {
-      return el.querySelector('.mm-dash') || el;
-    }) : [];
+    var marks = mapMarks(document.querySelector('.minimap:not(.res-map)'));
 
     function setActive(id) {
       // top nav collapses "work" into "about"
@@ -71,59 +106,64 @@
       });
     }
 
-    // where each mark sits on the page: a section's top, then 1/3 and 2/3 of the way to the next one
-    function markPositions() {
-      var tops = ids.map(function (id) {
-        var el = document.getElementById(id);
-        return el ? el.getBoundingClientRect().top + window.scrollY : 0;
-      });
-      var pos = [];
-      for (var i = 0; i < tops.length; i++) {
-        pos.push(tops[i]);
-        if (i < tops.length - 1) {
-          var gap = tops[i + 1] - tops[i];
-          pos.push(tops[i] + gap / 3, tops[i] + gap * 2 / 3);
-        }
-      }
-      return { tops: tops, pos: pos };
-    }
-
     var current = '';
     var ticking = false;
     function update() {
       ticking = false;
-      var m = markPositions();
+      var tops = ids.map(function (id) {
+        var el = document.getElementById(id);
+        return el ? el.getBoundingClientRect().top + window.scrollY : 0;
+      });
       var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       var y = Math.min(window.scrollY, max);
-      var line = y + 110; // just under the sticky header
-      var atEnd = y >= max - 2;
-      // the scroll position at which each mark is reached (its spot meets the header), capped at the bottom of the page
-      var at = m.pos.map(function (v) { return Math.max(0, Math.min(max, v - 110)); });
-      var last = at.length - 1;
-
-      // continuous progress through the marks, e.g. 3.4 = 40% of the way from mark 3 to mark 4
-      var p = last;
-      for (var k = 0; k < last; k++) {
-        if (y < at[k + 1]) {
-          p = k + Math.max(0, (y - at[k]) / Math.max(1, at[k + 1] - at[k]));
-          break;
-        }
-      }
-      marks.forEach(function (el, k) {
-        el.style.setProperty('--fill', Math.max(0, Math.min(1, p - k + 1)).toFixed(3));
-      });
-
-      var found = 'about';
-      for (var i = 0; i < ids.length; i++) if (line >= m.tops[i]) found = ids[i];
-      if (atEnd) found = ids[ids.length - 1];
+      var p = markProgress(withTicks(tops), y, max);
+      paint(marks, p);
+      // the section whose dash was passed last (marks run dash, tick, tick, dash, ...)
+      var found = ids[Math.min(ids.length - 1, Math.floor((p + 0.001) / 3))];
       if (found !== current) { current = found; setActive(found); }
     }
     function onScroll() {
       if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
     }
-
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', onScroll);
+    update();
+  })();
+
+  /* ---------------------------------------------------------------
+   * 2b. The résumé panel's own minimap, following the panel's scroll
+   * ------------------------------------------------------------- */
+  (function resumeSpy() {
+    var detail = document.getElementById('detail');
+    var nav = document.querySelector('.res-map');
+    if (!detail || !nav) return;
+    var ids = ['res-exp', 'res-skills', 'res-edu'];
+    var marks = mapMarks(nav);
+    var dashes = Array.prototype.slice.call(nav.querySelectorAll('.mm-dash'));
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var base = detail.getBoundingClientRect().top - detail.scrollTop;
+      var tops = ids.map(function (id) {
+        var el = document.getElementById(id);
+        return el ? el.getBoundingClientRect().top - base : 0;
+      });
+      var max = Math.max(1, detail.scrollHeight - detail.clientHeight);
+      var y = Math.min(detail.scrollTop, max);
+      var p = markProgress(withTicks(tops), y, max);
+      paint(marks, p);
+      var found = Math.min(ids.length - 1, Math.floor((p + 0.001) / 3));
+      dashes.forEach(function (d, i) { d.classList.toggle('active', i === found); });
+    }
+    function onScroll() {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }
+    detail.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    // the résumé starts at the top each time it opens
+    document.querySelectorAll('[data-open="resume"]').forEach(function (el) {
+      el.addEventListener('click', function () { detail.scrollTop = 0; onScroll(); });
+    });
     update();
   })();
 
