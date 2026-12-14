@@ -7,21 +7,26 @@ html{scroll-behavior:smooth;scroll-padding-top:72px;}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;}
 a{color:inherit;text-decoration:none;}
 a.link{color:var(--link);text-decoration:underline;text-decoration-color:var(--link);text-underline-offset:3px;}
-a.link:hover{color:var(--ink);}
+@media (hover:hover){a.link:hover{color:var(--ink);}}
 
 /* top nav links + scroll-spy active state */
 .navlink{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;transition:color .18s;color:var(--ink3);}
 .navlink.active{color:var(--accent);}
 
 .wrow .arrow{display:inline-block;transition:transform .22s ease;}
-.wrow:hover{color:var(--link);}
-.wrow:hover .arrow{transform:translateX(6px);}
+@media (hover:hover){.wrow:hover{color:var(--link);}}
+@media (hover:hover){.wrow:hover .arrow{transform:translateX(6px);}}
 .howcard{transition:transform .2s ease;}
-.howcard:hover{transform:rotate(0deg) scale(1.03) !important;}
+@media (hover:hover){.howcard:hover{transform:rotate(0deg) scale(1.03) !important;}}
 
 /* "For fun" dropdown */
 .funwrap{position:relative;}
 .funtrigger{font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--ink3);background:none;border:0;padding:0;cursor:pointer;transition:color .18s;line-height:1;}
+html{-webkit-tap-highlight-color:transparent;}
+a,button,[role=button]{-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+:focus:not(:focus-visible){outline:none;}
+/* desktop: the mouse wheel turns the books, so the arrows only appear for keyboard users */
+@media (hover:hover) and (pointer:fine){.tmnav{opacity:0;pointer-events:none;transition:opacity .2s;}.tmnav:has(:focus-visible){opacity:1;pointer-events:auto;}}
 .funtrigger:focus-visible{color:var(--accent);}
 .fundrop{position:absolute;right:0;top:100%;padding-top:14px;min-width:238px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s ease,transform .2s ease,visibility .2s;z-index:7;}
 /* mouse: opens on hover only; keyboard: opens while focused; touch screens: tap to open, tap again or outside to close */
@@ -36,14 +41,14 @@ a.link:hover{color:var(--ink);}
 }
 .fundrop ul{list-style:none;margin:0;padding:7px;background:var(--bg);border:1px solid var(--line);border-radius:11px;box-shadow:0 12px 30px rgba(45,40,20,0.14);}
 .funitem{display:block;padding:9px 11px;border-radius:7px;font-size:14px;line-height:1.45;color:var(--ink2);transition:background .15s,color .15s;}
-.funitem:hover{background:var(--line);color:var(--ink);}
+@media (hover:hover){.funitem:hover{background:var(--line);color:var(--ink);}}
 .funitem .by{color:var(--ink3);font-size:12.5px;}
 
 /* left minimap */
 .minimap{position:fixed;left:40px;top:50%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:20px;align-items:flex-start;}
 .mm-item{display:flex;align-items:center;gap:11px;justify-content:flex-start;padding:3px 0;}
 .mm-label{font-family:var(--sans);font-size:11px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink2);opacity:0;transform:translateX(-6px);transition:opacity .2s ease,transform .2s ease;}
-.mm-item:hover .mm-label{opacity:1;transform:none;}
+@media (hover:hover){.mm-item:hover .mm-label{opacity:1;transform:none;}}
 .mm-dash{display:block;height:3px;border-radius:2px;width:18px;background:color-mix(in srgb,var(--accent) calc(var(--fill,0)*100%),var(--ink3));transition:width .25s ease,background .12s linear;}
 .mm-dash.active{width:36px;background:var(--accent);}
 .mm-tick{display:block;height:2px;border-radius:2px;width:calc(7px + 6px*var(--fill,0));background:color-mix(in srgb,var(--accent) calc(var(--fill,0)*100%),var(--ink3));opacity:calc(0.4 + 0.6*var(--fill,0));transition:width .12s linear,opacity .12s linear,background .12s linear;}
@@ -69,7 +74,7 @@ a.link:hover{color:var(--ink);}
 /* keep the bottom blur on the résumé page too */
 .stage-open.on-resume .bottomfade{z-index:31;}
 .detclose{display:inline-flex;align-items:center;gap:8px;background:none;border:0;cursor:pointer;font-family:var(--sans);font-size:13px;color:var(--ink3);padding:0;transition:color .18s;}
-.detclose:hover{color:var(--accent);}
+@media (hover:hover){.detclose:hover{color:var(--accent);}}
 .detlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;}
 .detlist li{padding:15px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap;}
 
@@ -81,7 +86,7 @@ a.link:hover{color:var(--ink);}
 .tmcard::after{content:"";position:absolute;inset:0;background:#0a0d16;opacity:var(--dim,0);transition:opacity .6s ease;pointer-events:none;}
 .tmnav{position:absolute;right:16px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;z-index:60;}
 .tmbtn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(22,22,19,0.28);background:rgba(22,22,19,0.06);color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;line-height:1;transition:background .15s ease;}
-.tmbtn:hover{background:rgba(22,22,19,0.14);}
+@media (hover:hover){.tmbtn:hover{background:rgba(22,22,19,0.14);}}
 .tmcaption{position:absolute;left:0;right:0;bottom:18px;text-align:center;z-index:60;pointer-events:none;padding:0 20px;}
 .tmcaption .tt{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);}
 .tmcaption .aa{font-size:16px;color:var(--ink);margin-top:3px;font-weight:700;}
@@ -132,7 +137,7 @@ img{max-width:100%;}
 /* case study numbers as die-cut stickers: white edge, thin black outline, a little tilt */
 .stickers{display:flex;flex-wrap:wrap;align-items:center;gap:28px 36px;padding:10px 6px;}
 .sticker{box-sizing:border-box;border:6px solid #fff;box-shadow:0 0 0 1.5px #161613,0 8px 14px rgba(22,22,19,0.18);display:flex;flex-direction:column;justify-content:center;transition:transform .2s ease;}
-.sticker:hover{transform:rotate(0deg) scale(1.04) !important;}
+@media (hover:hover){.sticker:hover{transform:rotate(0deg) scale(1.04) !important;}}
 .sticker-circle{width:190px;height:190px;border-radius:50%;text-align:center;align-items:center;padding:18px;}
 .sticker-rect{flex:1;min-width:220px;max-width:340px;border-radius:16px;padding:20px 22px;}
 .sticker-num{font-family:var(--serif);font-size:30px;font-weight:700;line-height:1.1;color:#161613;}
