@@ -176,17 +176,37 @@
     var books = document.getElementById('det-books');
     var resume = document.getElementById('det-resume');
 
+    var isOpen = function () { return shell.classList.contains('stage-open'); };
+    var hasPanelEntry = function () { try { return !!(history.state && history.state.panel); } catch (e) { return false; } };
+
+    // A side page is its own history entry, so the phone's back swipe or the back button closes it
     function open(which) {
+      try {
+        if (isOpen()) history.replaceState({ panel: which }, '');
+        else history.pushState({ panel: which }, '');
+      } catch (e) {}
+      show(which);
+    }
+    function close() {
+      if (isOpen() && hasPanelEntry()) { history.back(); return; } // popstate below hides it
+      hide();
+    }
+    function show(which) {
       if (books) books.style.display = (which === 'resume') ? 'none' : 'block';
       if (resume) resume.style.display = (which === 'resume') ? 'block' : 'none';
       shell.classList.toggle('on-resume', which === 'resume');
       shell.classList.add('stage-open');
       detail.setAttribute('aria-hidden', 'false');
     }
-    function close() {
+    function hide() {
       shell.classList.remove('stage-open');
       detail.setAttribute('aria-hidden', 'true');
     }
+    window.addEventListener('popstate', function (e) {
+      var p = e.state && e.state.panel;
+      if (p) show(p);
+      else if (isOpen()) hide();
+    });
 
     document.querySelectorAll('[data-open]').forEach(function (el) {
       el.addEventListener('click', function (e) {
@@ -198,12 +218,14 @@
       el.addEventListener('click', function (e) { e.preventDefault(); close(); });
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') close();
+      if (e.key === 'Escape' && isOpen()) close();
     });
     // the header menu stays visible on the side pages: its links take you back to the main page
     document.querySelectorAll('header .navlink').forEach(function (el) {
       el.addEventListener('click', function () {
-        if (shell.classList.contains('stage-open')) close();
+        if (!isOpen()) return;
+        try { history.replaceState(null, ''); } catch (e) {} // the link's own jump replaces the side page
+        hide();
       });
     });
   })();
