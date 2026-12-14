@@ -149,17 +149,18 @@
    * ------------------------------------------------------------- */
   (function timeMachine() {
     var books = [
-      { t: 'Project Hail Mary', a: 'Andy Weir' },
-      { t: 'Shoe Dog', a: 'Phil Knight' },
-      { t: "King Leopold's Ghost", a: 'Adam Hochschild' },
-      { t: 'There Is No Antimemetics Division', a: 'QNTM' },
-      { t: 'Russia and the West Under Lenin and Stalin', a: 'George F. Kennan' },
-      { t: 'To Kill a Mockingbird', a: 'Harper Lee' }
+      { t: 'Project Hail Mary', a: 'Andy Weir', d: "A lone astronaut wakes up with no memory on a last-chance mission to save Earth from a microbe that is dimming the sun." },
+      { t: 'Shoe Dog', a: 'Phil Knight', d: "Phil Knight's memoir of turning a $50 loan and a crate of Japanese running shoes into Nike." },
+      { t: "King Leopold's Ghost", a: 'Adam Hochschild', d: "How Belgium's King Leopold II plundered the Congo for rubber and ivory, and the activists who exposed him." },
+      { t: 'There Is No Antimemetics Division', a: 'QNTM', d: "A secret agency fights ideas that erase themselves from memory, including the ones attacking the agency itself." },
+      { t: 'Russia and the West Under Lenin and Stalin', a: 'George F. Kennan', d: "George F. Kennan's history of how the Soviet Union and the Western powers dealt with each other from 1917 to 1945." },
+      { t: 'To Kill a Mockingbird', a: 'Harper Lee', d: "A girl in 1930s Alabama watches her father defend a Black man falsely accused of a crime." }
     ];
     var N = books.length;
     var cards = Array.prototype.slice.call(document.querySelectorAll('[data-tm-card]'));
     var titleEl = document.getElementById('tmTitle');
     var authorEl = document.getElementById('tmAuthor');
+    var descEl = document.getElementById('tmDesc');
     var wrap = document.getElementById('tmwrap');
     if (!cards.length || !wrap) return;
 
@@ -175,6 +176,7 @@
       });
       titleEl.textContent = books[front].t;
       authorEl.textContent = books[front].a;
+      if (descEl) descEl.textContent = books[front].d;
     }
 
     // Books change only when the visitor clicks, scrolls or uses the arrows.
