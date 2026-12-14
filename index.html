@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jerry Mi — Portfolio</title>
+<meta name="description" content="Jerry Mi — product and community, increasingly in fintech.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell" id="shell" style="min-height: 100vh;">
+
+  <div class="bottomfade" aria-hidden="true"></div>
+
+  <header style="position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line);">
+    <div class="hdr" style="max-width: 768px; margin: 0 auto; padding: 16px 28px; display: flex; justify-content: space-between; align-items: center; gap: 16px;">
+      <span class="welcome" style="font-family: var(--serif); font-size: 17px; font-weight: 600; display: inline-block; position: relative; white-space: nowrap;">
+        <span id="welcomeIn" style="display: inline-block;">Welcome</span>
+        <span id="welcomeOut" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: inline-block; white-space: nowrap; opacity: 0;"></span>
+      </span>
+      <nav class="mainnav" style="display: flex; gap: 22px; align-items: center;">
+        <a class="navlink" data-spy="about" href="#about">About</a>
+        <a class="navlink" data-spy="experience" href="#experience">Experience</a>
+        <a class="navlink" data-spy="writing" href="#writing">Writing</a>
+        <div class="funwrap">
+          <button type="button" class="funtrigger" aria-haspopup="true" aria-expanded="false">For fun</button>
+          <div class="fundrop">
+            <ul role="menu">
+              <li role="none"><a class="funitem" role="menuitem" href="#det-books" data-open="books" style="font-size: 15px; color: var(--ink);">Books</a></li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="minimap" aria-label="Jump to section">
+    <a class="mm-item" href="#about" aria-label="About"><span class="mm-dash" data-spy="about"></span><span class="mm-label">About</span></a>
+    <span class="mm-tick" aria-hidden="true"></span>
+    <span class="mm-tick" aria-hidden="true"></span>
+    <a class="mm-item" href="#work" aria-label="Work"><span class="mm-dash" data-spy="work"></span><span class="mm-label">Work</span></a>
+    <span class="mm-tick" aria-hidden="true"></span>
+    <span class="mm-tick" aria-hidden="true"></span>
+    <a class="mm-item" href="#experience" aria-label="Experience"><span class="mm-dash" data-spy="experience"></span><span class="mm-label">Experience</span></a>
+    <span class="mm-tick" aria-hidden="true"></span>
+    <span class="mm-tick" aria-hidden="true"></span>
+    <a class="mm-item" href="#writing" aria-label="Writing"><span class="mm-dash" data-spy="writing"></span><span class="mm-label">Writing</span></a>
+  </nav>
+
+  <div class="inner" style="max-width: 768px; margin: 0 auto; padding: 0 28px 80px;">
+
+    <section id="about" class="reveal" style="padding: 68px 0 56px;">
+      <div style="font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink2); margin-bottom: 26px;">Product &amp; Community</div>
+      <h1 class="hero" style="font-family: var(--serif); font-size: 46px; font-weight: 700; text-transform: uppercase; line-height: 1.06; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 30px;">Working <span style="color: var(--accent);">closest</span> to the <span style="font-size: 1.32em; display: inline-block; transform: translateY(0.06em);">people</span> a product is <span style="display: inline-block; transform: rotate(-3deg);">for.</span></h1>
+      <p style="margin: 0; font-size: 15px; line-height: 1.85; color: var(--ink2); max-width: 56ch;">Hi, I'm Jerry. Two years across product, design, and user research. At Noise, a trading platform with hundreds of users, I've grown from design intern to community lead, running the research that shapes what the team ships. My focus is product and technology management, increasingly in fintech.</p>
+    </section>
+
+    <section id="work" class="reveal" style="color: var(--ink); padding: 52px 0 8px;">
+      <div class="exprow" style="display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: start;">
+        <div>
+          <p style="font-family: var(--serif); font-size: 14px; font-weight: 700; line-height: 1.5; color: var(--ink); margin: 0 0 16px">A product manager is really the chief customer support representative. Not glamorous, but you speak to the lifeblood of the product every day.</p>
+          <p style="margin: 0 0 12px; font-size: 14px; line-height: 1.75; color: var(--ink2);">Most products don't fail because the idea is wrong. They fail in the gap between what the team thinks it built and what people actually experience. That gap is where I like to work.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.75; color: var(--ink2);">I use the product the way a new member would, find where they get stuck, and carry it back to the people who can fix it.</p>
+        </div>
+        <div>
+          <div style="font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 16px;">My most recent experience</div>
+
+          <div class="work-row" style="display: flex; gap: 20px; padding: 22px 0; border-top: 1px solid var(--line);">
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap;">
+                <span style="font-size: 15px; font-weight: 700; color: var(--ink);">Noise</span>
+                <span style="font-size: 12px; letter-spacing: 0.05em; color: var(--ink3); white-space: nowrap;">PRESENT</span>
+              </div>
+              <div style="font-size: 13px; color: var(--ink2); margin-top: 4px;">Community Lead</div>
+            </div>
+          </div>
+
+          <div class="work-row" style="display: flex; gap: 20px; padding: 22px 0; border-top: 1px solid var(--line);">
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap;">
+                <span style="font-size: 15px; font-weight: 700; color: var(--ink);">Spitial Labs</span>
+                <span style="font-size: 12px; letter-spacing: 0.05em; color: var(--ink3); white-space: nowrap;">DEC 2025</span>
+              </div>
+              <div style="font-size: 13px; color: var(--ink2); margin-top: 4px;">Product Intern</div>
+            </div>
+          </div>
+
+          <div class="work-row" style="display: flex; gap: 20px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+            <div style="flex: 1; min-width: 0;">
+              <div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline; flex-wrap: wrap;">
+                <span style="font-size: 15px; font-weight: 700; color: var(--ink);">Oppia</span>
+                <span style="font-size: 12px; letter-spacing: 0.05em; color: var(--ink3); white-space: nowrap;">APR 2021</span>
+              </div>
+              <div style="font-size: 13px; color: var(--ink2); margin-top: 4px;">Outreachy Internship</div>
+            </div>
+          </div>
+          <a href="#det-resume" class="wrow" data-open="resume" style="display: inline-flex; align-items: center; gap: 7px; margin-top: 18px; font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: 0.04em; color: var(--ink); text-transform: uppercase; text-decoration: none;">Full résumé <span class="arrow" style="display: inline-block;">&rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="reveal" style="padding: 48px 0;">
+      <div style="margin: 0 0 28px;">
+        <div style="display: flex; flex-wrap: wrap; gap: 8px 32px; align-items: baseline; justify-content: space-between; margin: 0 0 20px;">
+          <h3 style="font-family: var(--serif); font-size: 19px; font-weight: 600; color: var(--ink); margin: 0;">How I work</h3>
+          <p style="margin: 0; font-size: 14px; line-height: 1.55; color: var(--ink3); max-width: 34ch;">I work in the gap between the people using a product and the team building it. A cycle usually runs like this.</p>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(234px, 1fr)); gap: 18px; padding: 6px 0;">
+          <div class="howcard" style="transform: rotate(-1.5deg); background: #fdf0a8; padding: 20px 18px 24px; box-shadow: 0 7px 16px rgba(45,40,20,0.12); display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'Caveat',cursive; font-size: 26px; font-weight: 700; line-height: 1; color: #1f6b45;">1</span><span style="font-family: 'Caveat',cursive; font-size: 22px; font-weight: 600; line-height: 1.25; color: #33322c;">We agree on what we're trying to learn and who we're building for.</span></div>
+          <div class="howcard" style="transform: rotate(1deg); background: #f9dce2; padding: 20px 18px 24px; box-shadow: 0 7px 16px rgba(45,40,20,0.12); display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'Caveat',cursive; font-size: 26px; font-weight: 700; line-height: 1; color: #1f6b45;">2</span><span style="font-family: 'Caveat',cursive; font-size: 22px; font-weight: 600; line-height: 1.25; color: #33322c;">I live in the community and use the product the way members do.</span></div>
+          <div class="howcard" style="transform: rotate(-0.8deg); background: #d4e9fb; padding: 20px 18px 24px; box-shadow: 0 7px 16px rgba(45,40,20,0.12); display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'Caveat',cursive; font-size: 26px; font-weight: 700; line-height: 1; color: #1f6b45;">3</span><span style="font-family: 'Caveat',cursive; font-size: 22px; font-weight: 600; line-height: 1.25; color: #33322c;">I run user research and find where people get confused or drop off.</span></div>
+          <div class="howcard" style="transform: rotate(1.4deg); background: #d6f0dd; padding: 20px 18px 24px; box-shadow: 0 7px 16px rgba(45,40,20,0.12); display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'Caveat',cursive; font-size: 26px; font-weight: 700; line-height: 1; color: #1f6b45;">4</span><span style="font-family: 'Caveat',cursive; font-size: 22px; font-weight: 600; line-height: 1.25; color: #33322c;">I turn what I hear into clear product signal the team can act on.</span></div>
+          <div class="howcard" style="transform: rotate(-1.2deg); background: #fde3c4; padding: 20px 18px 24px; box-shadow: 0 7px 16px rgba(45,40,20,0.12); display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'Caveat',cursive; font-size: 26px; font-weight: 700; line-height: 1; color: #1f6b45;">5</span><span style="font-family: 'Caveat',cursive; font-size: 22px; font-weight: 600; line-height: 1.25; color: #33322c;">I work with the team to ship the change, then tell the community what moved.</span></div>
+          <div class="howcard" style="transform: rotate(0.9deg); background: #e6def9; padding: 20px 18px 24px; box-shadow: 0 7px 16px rgba(45,40,20,0.12); display: flex; flex-direction: column; gap: 6px;"><span style="font-family: 'Caveat',cursive; font-size: 26px; font-weight: 700; line-height: 1; color: #1f6b45;">6</span><span style="font-family: 'Caveat',cursive; font-size: 22px; font-weight: 600; line-height: 1.25; color: #33322c;">I track what actually changed and feed it into the next round.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="writing" class="reveal" style="padding: 48px 0 0; border-top: 1px solid var(--line);">
+      <h2 style="font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--ink); margin: 0 0 16px;">Writing</h2>
+      <p style="margin: 0 0 20px; font-size: 16px; line-height: 1.7; color: var(--ink2);">I write to reinforce what I read and learn, and to document the journey. A few of mine, from personal to work.</p>
+      <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px;">
+        <li style="font-size: 16px;"><a class="link" href="https://open.substack.com/pub/jerrygmi/p/what-noise-is-actually-building-and?r=8qxbe&utm_campaign=post-expanded-share&utm_medium=post%20viewer" target="_blank" rel="noopener">What Noise is actually building, and why it matters</a></li>
+        <li style="font-size: 16px;"><a class="link" href="https://open.substack.com/pub/jerrygmi/p/what-media-has-become?r=8qxbe&utm_campaign=post-expanded-share&utm_medium=web" target="_blank" rel="noopener">What media has become</a></li>
+      </ul>
+
+      <footer style="margin-top: 36px; font-size: 15px; line-height: 1.7; color: var(--ink2);">
+        Email <a href="mailto:jerry@noise.xyz" class="link">jerry@noise.xyz</a>. I'm also on X <a href="https://x.com/jerrygmii" target="_blank" rel="noopener" class="link">@jerrygmii</a> and <a href="https://substack.com/@jerrygmi" target="_blank" rel="noopener" class="link">Substack</a>.
+      </footer>
+    </section>
+
+  </div>
+
+  <div class="detail" id="detail" aria-hidden="true">
+    <div class="det-inner" style="max-width: 920px; margin: 0 auto; padding: 36px 40px 90px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;">
+        <button class="detclose" type="button" data-close>&larr; Back to site</button>
+      </div>
+
+      <section id="det-books" style="margin-top: 40px;">
+        <div style="font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px;">For fun</div>
+        <h2 class="det-title" style="font-family: var(--serif); font-size: 96px; font-weight: 400; color: var(--ink); margin: 0 0 20px;">Books</h2>
+        <p style="margin: 0 0 28px; font-size: 15px; line-height: 1.8; color: var(--ink2); max-width: 54ch;">Science fiction is by far my favourite genre, followed by biography. Here are a few I've worked through, and I'm always looking for the next one.</p>
+        <div class="tmwrap" id="tmwrap">
+          <div class="tmnav">
+            <button type="button" class="tmbtn" data-tm="newer" aria-label="Bring previous book forward">&uarr;</button>
+            <button type="button" class="tmbtn" data-tm="older" aria-label="Send to next book">&darr;</button>
+          </div>
+          <div class="tmcaption"><div class="tt" id="tmTitle"></div><div class="aa" id="tmAuthor"></div></div>
+          <div class="tmstage">
+            <button type="button" class="tmcard" data-tm-card="0"><img src="covers/1.png" alt="Project Hail Mary by Andy Weir"></button>
+            <button type="button" class="tmcard" data-tm-card="1"><img src="covers/2.png" alt="Shoe Dog by Phil Knight"></button>
+            <button type="button" class="tmcard" data-tm-card="2"><img src="covers/3.png" alt="King Leopold's Ghost by Adam Hochschild"></button>
+            <button type="button" class="tmcard" data-tm-card="3"><img src="covers/4.png" alt="There Is No Antimemetics Division by QNTM"></button>
+            <button type="button" class="tmcard" data-tm-card="4"><img src="covers/5.png" alt="Russia and the West Under Lenin and Stalin by George F. Kennan"></button>
+            <button type="button" class="tmcard" data-tm-card="5"><img src="covers/6.png" alt="To Kill a Mockingbird by Harper Lee"></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="det-resume" style="margin-top: 40px; display: none;">
+        <div style="font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 10px;">Jerry Mi</div>
+        <h2 class="det-title" style="font-family: var(--serif); font-size: 96px; font-weight: 400; color: var(--ink); margin: 0 0 14px;">Résumé</h2>
+        <p style="margin: 0 0 36px; font-size: 15px; line-height: 1.75; color: var(--ink2); max-width: 60ch;">Two years across product, design, and user research, increasingly in fintech. The full history below — reach me at <a class="link" href="mailto:jerry@noise.xyz">jerry@noise.xyz</a>.</p>
+        <a href="resume.pdf" download class="wrow" style="display: inline-flex; align-items: center; gap: 7px; margin: 0 0 36px; font-family: var(--sans); font-size: 13px; font-weight: 400; letter-spacing: 0.04em; color: var(--ink); text-transform: uppercase; text-decoration: none;">Download full PDF <span class="arrow" style="display: inline-block;">&darr;</span></a>
+
+        <div style="font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); margin-bottom: 4px;">Experience</div>
+        <div style="padding: 26px 0; border-top: 1px solid var(--line);">
+          <div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap;"><span style="font-size: 17px; font-weight: 700; color: var(--ink);">Noise</span><span style="font-size: 12px; letter-spacing: 0.05em; color: var(--ink3); white-space: nowrap;">PRESENT</span></div>
+          <div style="font-size: 14px; color: var(--ink2); margin: 4px 0 10px;">Community Lead</div>
+          <p style="margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink2); max-width: 66ch;">A platform where hundreds of people trade on cultural trends by taking a long or short position in a basket of related assets before those trends go viral, backed by a $7.1M seed round led by Paradigm with Figment Capital and others. I ran 30+ user interviews across testing rounds and turned them into structured feedback reports that fed into how we shipped and designed.</p>
+        </div>
+        <div style="padding: 26px 0; border-top: 1px solid var(--line);">
+          <div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap;"><span style="font-size: 17px; font-weight: 700; color: var(--ink);">Spitial Labs</span><span style="font-size: 12px; letter-spacing: 0.05em; color: var(--ink3); white-space: nowrap;">DEC 2025</span></div>
+          <div style="font-size: 14px; color: var(--ink2); margin: 4px 0 10px;">Product Intern</div>
+          <ul style="margin: 0; padding: 0; list-style: none; max-width: 66ch; display: flex; flex-direction: column; gap: 8px;">
+            <li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.7; color: var(--ink2);"><span style="color: var(--ink3); flex-shrink: 0;">&mdash;</span><span>Ran product design in Figma from wireframes to high-fidelity mockups</span></li>
+            <li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.7; color: var(--ink2);"><span style="color: var(--ink3); flex-shrink: 0;">&mdash;</span><span>Applied branding and brand identity principles to keep product experiences coherent</span></li>
+            <li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.7; color: var(--ink2);"><span style="color: var(--ink3); flex-shrink: 0;">&mdash;</span><span>Built and iterated on complete product designs</span></li>
+            <li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.7; color: var(--ink2);"><span style="color: var(--ink3); flex-shrink: 0;">&mdash;</span><span>Ran user research to guide the product direction</span></li>
+            <li style="display: flex; gap: 10px; font-size: 14px; line-height: 1.7; color: var(--ink2);"><span style="color: var(--ink3); flex-shrink: 0;">&mdash;</span><span>Led the design and presented the end-to-end product to stakeholders as the capstone</span></li>
+          </ul>
+        </div>
+        <div style="padding: 26px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);">
+          <div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap;"><span style="font-size: 17px; font-weight: 700; color: var(--ink);">Oppia</span><span style="font-size: 12px; letter-spacing: 0.05em; color: var(--ink3); white-space: nowrap;">APR 2021</span></div>
+          <div style="font-size: 14px; color: var(--ink2); margin: 4px 0 10px;">Outreachy Internship</div>
+          <p style="margin: 0; font-size: 14px; line-height: 1.7; color: var(--ink2); max-width: 66ch;">Ran usability testing with 8 to 14-year-olds on navigation and error recovery, and shipped recommendations for low-connectivity contexts.</p>
+        </div>
+
+        <div style="font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); margin: 44px 0 10px;">Skills</div>
+        <div class="skillrow" style="display: grid; grid-template-columns: 200px 1fr; gap: 0 32px; padding: 24px 0; border-top: 1px solid var(--line);"><span style="font-size: 16px; font-weight: 700; color: var(--ink)">Core skills</span>
+          <span style="font-size: 14px; line-height: 1.7; color: var(--ink2)">UX/UI design, wireframing, prototyping, user research, usability testing, persona development, branding and identity design, typography. User testing, usability studies, user research.</span>
+        </div>
+        <div class="skillrow" style="display: grid; grid-template-columns: 200px 1fr; gap: 0 32px; padding: 24px 0; border-top: 1px solid var(--line);"><span style="font-size: 16px; font-weight: 700; color: var(--ink)">Tools</span>
+          <span style="font-size: 14px; line-height: 1.7; color: var(--ink2)">Figma, Linear, Notion, AI &amp; build tools: Grok Bot, ChatGPT, Claude, Gemini, Paper, Vercel, GitHub, HTML/CSS</span>
+        </div>
+        <div class="skillrow" style="display: grid; grid-template-columns: 200px 1fr; gap: 0 32px; padding: 24px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);"><span style="font-size: 16px; font-weight: 700; color: var(--ink)">Languages</span>
+          <span style="font-size: 14px; line-height: 1.7; color: var(--ink2)">Fluent in English with strong verbal communication skills.</span>
+        </div>
+
+        <div style="font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink3); margin: 44px 0 4px;">Education &amp; Certifications</div>
+        <div style="padding: 26px 0; border-top: 1px solid var(--line);">
+          <div style="display: flex; justify-content: space-between; gap: 16px; align-items: baseline; flex-wrap: wrap;"><span style="font-size: 17px; font-weight: 700; color: var(--ink);">University of Port Harcourt</span><span style="font-size: 12px; letter-spacing: 0.05em; color: var(--ink3); white-space: nowrap;">2024</span></div>
+          <div style="font-size: 14px; color: var(--ink2); margin-top: 4px;">BSc, Mathematics &amp; Computer Science</div>
+        </div>
+        <ul style="list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line);">
+          <li style="padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.6; color: var(--ink2);"><span style="font-weight: 700; color: var(--ink);">Software Product Management</span> — University of Alberta (Coursera)</li>
+          <li style="padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.6; color: var(--ink2);"><span style="font-weight: 700; color: var(--ink);">Graphics and Product Design</span> — Spital Labs</li>
+          <li style="padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 14px; line-height: 1.6; color: var(--ink2);"><span style="font-weight: 700; color: var(--ink);">Foundations of Cybersecurity</span> — Google (Coursera)</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
