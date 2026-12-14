@@ -1,4 +1,4 @@
-# Jerry Mi — Portfolio
+# Jerry Kaizer — Portfolio
 
 A single-page portfolio site. Plain HTML, CSS, and JavaScript — no build step, no
 framework, no dependencies. It deploys to Vercel (or any static host) as-is.
