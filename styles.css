@@ -66,6 +66,13 @@ a.link:hover{color:var(--ink);}
 .tmcaption .tt{font-family:var(--serif);font-size:18px;font-weight:700;color:var(--ink);}
 .tmcaption .aa{font-size:16px;color:var(--ink);margin-top:3px;font-weight:700;}
 .tmcaption .dd{font-size:13px;line-height:1.55;color:var(--ink2);margin:8px auto 0;max-width:46ch;}
+/* wider screens: book details sit beside the stack */
+@media (min-width:760px){
+  .tmwrap{height:560px;justify-content:flex-start;perspective-origin:30% 40%;}
+  .tmstage{margin:0 0 0 8%;}
+  .tmcaption{left:calc(8% + 290px);right:72px;top:50%;bottom:auto;transform:translateY(-50%);max-width:340px;text-align:left;padding:0;}
+  .tmcaption .dd{margin:12px 0 0;font-size:14px;}
+}
 
 /* keep long words and links from pushing the page sideways */
 body{overflow-wrap:anywhere;}
