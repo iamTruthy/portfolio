@@ -235,6 +235,36 @@
   })();
 
   /* ---------------------------------------------------------------
+   * 3a. Phone menu: the nav links live in a dropdown under "Menu"
+   * ------------------------------------------------------------- */
+  (function phoneMenu() {
+    var header = document.querySelector('header');
+    var btn = header && header.querySelector('.menubtn');
+    var nav = header && header.querySelector('.mainnav');
+    if (!btn || !nav) return;
+    function set(open) {
+      header.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    btn.addEventListener('click', function (e) {
+      e.stopPropagation();
+      set(!header.classList.contains('menu-open'));
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { set(false); });
+    });
+    document.addEventListener('click', function (e) {
+      if (!header.contains(e.target)) set(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') set(false);
+    });
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 620) set(false);
+    });
+  })();
+
+  /* ---------------------------------------------------------------
    * 3b. "For fun" menu: tap to open on touch screens
    * ------------------------------------------------------------- */
   (function funMenu() {

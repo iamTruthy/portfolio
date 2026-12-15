@@ -21,7 +21,8 @@
         <span id="welcomeIn" style="display: inline-block;">Welcome</span>
         <span id="welcomeOut" aria-hidden="true" style="position: absolute; left: 0; top: 0; display: inline-block; white-space: nowrap; opacity: 0;"></span>
       </span>
-      <nav class="mainnav" style="display: flex; gap: 22px; align-items: center;">
+      <button type="button" class="menubtn" aria-expanded="false" aria-controls="mainnav">Menu <span class="menuchev" aria-hidden="true">&#9662;</span></button>
+      <nav class="mainnav" id="mainnav" style="display: flex; gap: 22px; align-items: center;">
         <a class="navlink" data-spy="about" href="#about">About</a>
         <a class="navlink" data-spy="experience" href="#experience">Experience</a>
         <a class="navlink" data-spy="writing" href="#writing">Writing</a>
